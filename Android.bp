@@ -136,14 +136,17 @@ python_library_host {
     srcs: ["avbtool.py"],
 }
 
+avbtool_runtime_deps = [
+    "avb_openssl",
+    "fec",
+]
+
 python_binary_host {
     name: "avbtool",
     srcs: ["avbtool.py"],
     main: "avbtool.py",
-    required: [
-        "avb_openssl",
-        "fec",
-    ],
+    required: avbtool_runtime_deps,
+    runtime_host_tool_deps: avbtool_runtime_deps,
     compile_multilib: "first",
 }
 
